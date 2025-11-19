@@ -1,0 +1,141 @@
+:root {
+    --bg-color: #0f172a;
+    --canvas-bg: #1e293b;
+    --primary-color: #10b981; /* Emerald 500 */
+    --accent-color: #f43f5e; /* Rose 500 */
+    --text-color: #f8fafc;
+    --glow-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.header {
+    text-align: center;
+    width: 100%;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    background: linear-gradient(to right, var(--primary-color), #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
+}
+
+.score-board {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.score-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.label {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    letter-spacing: 1px;
+}
+
+#score, #high-score {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.canvas-wrapper {
+    position: relative;
+    padding: 4px;
+    background: linear-gradient(45deg, var(--primary-color), #0ea5e9);
+    border-radius: 12px;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+}
+
+canvas {
+    background-color: var(--canvas-bg);
+    border-radius: 8px;
+    display: block;
+}
+
+.overlay {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    right: 4px;
+    bottom: 4px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(5px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    transition: opacity 0.3s ease;
+}
+
+.overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#overlay-title {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+
+.overlay p {
+    color: #94a3b8;
+    margin-bottom: 25px;
+}
+
+button {
+    padding: 12px 32px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: inherit;
+    color: var(--bg-color);
+    background-color: var(--primary-color);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(16, 185, 129, 0.6);
+    background-color: #34d399;
+}
+
+button:active {
+    transform: translateY(0);
+}
